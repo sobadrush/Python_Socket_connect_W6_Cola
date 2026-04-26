@@ -89,5 +89,17 @@ while True:
     #     sock.sendto(json_str.encode(), (TARGET_IP, 5000))
     # except OSError:
     #     pass
+    my_package = {
+      "x": my_x,
+      "y": my_y,
+    }
+    
+    # 打包 -> 轉 bytes -> 送出
+    json_str = json.dumps(my_package)
+    try:
+        sock.sendto(json_str.encode(), (TARGET_IP, 5000))
+    except OSError:
+        # 若發生網路短暫斷線引發的 OS 錯誤，我們也能忽略不處理以避免閃退
+        pass
     # ==========================================
 
