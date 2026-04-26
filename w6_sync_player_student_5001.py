@@ -19,6 +19,7 @@ sock.bind(("0.0.0.0", 5000))
 # ==========================================
 # TODO 1: 設定 socket 為非阻塞模式 (Non-blocking)
 # 提示: 使用 sock.setblocking(...)
+sock.setblocking(False)
 # ==========================================
 
 
@@ -37,14 +38,22 @@ while True:
     # --- A. 接收對方的資料 ---
     # ==========================================
     # TODO 2: 嘗試接收對方的資料，並更新 enemy_x 與 enemy_y
-    # 提示:
-    # try:
-    #     data, addr = sock.recvfrom(1024)
-    #     ... (反序列化解包 data.decode())
-    # except BlockingIOError:
-    #     pass
-    # except json.JSONDecodeError:
-    #     pass
+    # --- A. 接收對方的資料 ---
+    try:
+        # 因為設了 setblocking(False)，沒有信的時候會引發 BlockingIOError
+        data, addr = sock.recvfrom(1024)
+        
+        # 拆開看對方傳了什麼
+        enemy_package = json.loads(data.decode())
+        enemy_x = enemy_package['x']
+        enemy_y = enemy_package['y']
+        
+    except BlockingIOError:
+        # 沒有信？當作沒發生，程式繼續往下走！
+        pass
+    except json.JSONDecodeError:
+        # 防止有人亂傳不是 JSON 格式的垃圾訊息導致閃退
+        pass
     # ==========================================
     
     
