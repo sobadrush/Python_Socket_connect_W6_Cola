@@ -1,7 +1,7 @@
 import socket
 import json
 import pygame
-import sys
+import sys, random
 
 # === 1. 面板與網路初始化 ===
 pygame.init()
@@ -70,6 +70,11 @@ while True:
         if event.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                # 按空白鍵隨機改變背景顏色
+                # bg_color = random.choice(WEIRD_COLORS)
+                  bg_color = (random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
 
     # 鍵盤控制自己移動
     keys = pygame.key.get_pressed()
