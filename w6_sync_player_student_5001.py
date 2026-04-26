@@ -14,7 +14,7 @@ enemy_x, enemy_y = -100, -100  # 一開始對方在畫面外
 
 # 建立 UDP 連線
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-sock.bind(("0.0.0.0", 5000))
+sock.bind(("0.0.0.0", 5001))
 
 # ==========================================
 # TODO 1: 設定 socket 為非阻塞模式 (Non-blocking)
@@ -97,7 +97,7 @@ while True:
     # 打包 -> 轉 bytes -> 送出
     json_str = json.dumps(my_package)
     try:
-        sock.sendto(json_str.encode(), (TARGET_IP, 5000))
+        sock.sendto(json_str.encode(), (TARGET_IP, 5002))
     except OSError:
         # 若發生網路短暫斷線引發的 OS 錯誤，我們也能忽略不處理以避免閃退
         pass
