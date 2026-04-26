@@ -31,6 +31,9 @@ if not TARGET_IP:
 
 print(f"連線成功！準備將座標同步給 {TARGET_IP}")
 
+enemy_bg_color = (30, 30, 50)  # 預設對方的背景顏色
+
+
 # === 2. 遊戲主迴圈 ===
 while True:
     # screen.fill((30, 30, 50))  # 深色背景
