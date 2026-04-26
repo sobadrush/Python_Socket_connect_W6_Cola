@@ -32,7 +32,7 @@ if not TARGET_IP:
 print(f"連線成功！準備將座標同步給 {TARGET_IP}")
 
 enemy_bg_color = (30, 30, 50)  # 預設對方的背景顏色
-
+bg_color = (30, 30, 50)  # 預設自己的背景顏色
 
 # === 2. 遊戲主迴圈 ===
 while True:
@@ -100,6 +100,7 @@ while True:
     my_package = {
       "x": my_x,
       "y": my_y,
+      "bg": list(bg_color)  # 將背景顏色轉為 list 方便 JSON 序列化
     }
     
     # 打包 -> 轉 bytes -> 送出
