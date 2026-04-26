@@ -6,7 +6,7 @@ import sys
 # === 1. 面板與網路初始化 ===
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
-pygame.display.set_caption("Week 6 - 雙人座標同步 (學生版)")
+pygame.display.set_caption("Week 6 - 雙人座標同步 (學生版)-5001")
 clock = pygame.time.Clock()
 
 my_x, my_y = 100, 100

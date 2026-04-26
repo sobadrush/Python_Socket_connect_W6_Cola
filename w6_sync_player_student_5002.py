@@ -6,7 +6,7 @@ import sys
 # === 1. 面板與網路初始化 ===
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
-pygame.display.set_caption("Week 6 - 雙人座標同步 (學生版)")
+pygame.display.set_caption("Week 6 - 雙人座標同步 (學生版)-5002")
 clock = pygame.time.Clock()
 
 my_x, my_y = 100, 100
@@ -19,6 +19,7 @@ sock.bind(("0.0.0.0", 5000))
 # ==========================================
 # TODO 1: 設定 socket 為非阻塞模式 (Non-blocking)
 # 提示: 使用 sock.setblocking(...)
+sock.setblocking(False)
 # ==========================================
 
 
