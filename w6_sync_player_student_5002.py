@@ -1,7 +1,7 @@
 import socket
 import json
 import pygame
-import sys
+import sys, random
 
 # === 1. 面板與網路初始化 ===
 pygame.init()
@@ -31,9 +31,13 @@ if not TARGET_IP:
 
 print(f"連線成功！準備將座標同步給 {TARGET_IP}")
 
+enemy_bg_color = (30, 30, 50)  # 預設對方的背景顏色
+bg_color = (30, 30, 50)  # 預設自己的背景顏色
+
 # === 2. 遊戲主迴圈 ===
 while True:
-    screen.fill((30, 30, 50))  # 深色背景
+    # screen.fill((30, 30, 50))  # 深色背景
+    screen.fill(enemy_bg_color)  # 改為對方的背景顏色
 
     # --- A. 接收對方的資料 ---
     # ==========================================
@@ -47,6 +51,10 @@ while True:
         enemy_package = json.loads(data.decode())
         enemy_x = enemy_package['x']
         enemy_y = enemy_package['y']
+
+        # 接收對方的背景顏色
+        if 'bg' in enemy_package:
+            enemy_bg_color = tuple(enemy_package['bg'])
         
     except BlockingIOError:
         # 沒有信？當作沒發生，程式繼續往下走！
@@ -62,6 +70,11 @@ while True:
         if event.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                # 按空白鍵隨機改變背景顏色
+                # bg_color = random.choice(WEIRD_COLORS)
+                  bg_color = (random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
 
     # 鍵盤控制自己移動
     keys = pygame.key.get_pressed()
@@ -92,6 +105,7 @@ while True:
     my_package = {
       "x": my_x,
       "y": my_y,
+      "bg": list(bg_color)  # 將背景顏色轉為 list 方便 JSON 序列化
     }
     
     # 打包 -> 轉 bytes -> 送出
