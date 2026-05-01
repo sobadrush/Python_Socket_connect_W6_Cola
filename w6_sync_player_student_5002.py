@@ -56,8 +56,8 @@ while True:
         if 'bg' in enemy_package:
             enemy_bg_color = tuple(enemy_package['bg'])
         
-    except BlockingIOError:
-        # 沒有信？當作沒發生，程式繼續往下走！
+    except (BlockingIOError, ConnectionResetError):
+        # 非阻塞模式下，Linux 拋 BlockingIOError，Windows 拋 ConnectionResetError
         pass
     except json.JSONDecodeError:
         # 防止有人亂傳不是 JSON 格式的垃圾訊息導致閃退
